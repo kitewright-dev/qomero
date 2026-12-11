@@ -1,0 +1,194 @@
+run 48880347912 commit cacf74a1ab4f44a762b1a78d3a84f1a96e0fa541
+45:-- Looking for -Wl,-undefined,error linker flag
+46:-- Looking for -Wl,-undefined,error linker flag - found
+81:-- Performing Test _Werror__pthread_c
+82:-- Performing Test _Werror__pthread_c - Success
+83:-- Performing Test _Werror__pthread_cxx
+84:-- Performing Test _Werror__pthread_cxx - Success
+158:-- Performing Test _Werror__Wformat_c
+159:-- Performing Test _Werror__Wformat_c - Success
+160:-- Performing Test _Werror__Wformat_cxx
+161:-- Performing Test _Werror__Wformat_cxx - Success
+162:-- Performing Test _Werror__Wformat_security_c
+163:-- Performing Test _Werror__Wformat_security_c - Success
+164:-- Performing Test _Werror__Wformat_security_cxx
+165:-- Performing Test _Werror__Wformat_security_cxx - Success
+166:-- Performing Test _Werror__fstack_protector_c
+167:-- Performing Test _Werror__fstack_protector_c - Success
+168:-- Performing Test _Werror__fstack_protector_cxx
+169:-- Performing Test _Werror__fstack_protector_cxx - Success
+170:-- Performing Test _Werror__fstack_protector_strong_c
+171:-- Performing Test _Werror__fstack_protector_strong_c - Success
+172:-- Performing Test _Werror__fstack_protector_strong_cxx
+173:-- Performing Test _Werror__fstack_protector_strong_cxx - Success
+174:-- Performing Test _Werror__fcf_protection=full_c
+175:-- Performing Test _Werror__fcf_protection=full_c - Failed
+176:-- Performing Test _Werror__fcf_protection=full_cxx
+177:-- Performing Test _Werror__fcf_protection=full_cxx - Failed
+178:-- Performing Test _Werror__fstack_clash_protection_c
+179:-- Performing Test _Werror__fstack_clash_protection_c - Success
+180:-- Performing Test _Werror__fstack_clash_protection_cxx
+181:-- Performing Test _Werror__fstack_clash_protection_cxx - Success
+192:-- Performing Test _Werror__Werror=switch_c
+193:-- Performing Test _Werror__Werror=switch_c - Success
+194:-- Performing Test _Werror__Werror=switch_cxx
+195:-- Performing Test _Werror__Werror=switch_cxx - Success
+196:-- Performing Test _Werror__Werror=return_type_c
+197:-- Performing Test _Werror__Werror=return_type_c - Success
+198:-- Performing Test _Werror__Werror=return_type_cxx
+199:-- Performing Test _Werror__Werror=return_type_cxx - Success
+200:-- Using C security hardening flags:  -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wformat -Wformat-security -fstack-protector -fstack-protector-strong -fstack-clash-protection -Werror=switch -Werror=return-type
+201:-- Using C++ security hardening flags:  -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wformat -Wformat-security -fstack-protector -fstack-protector-strong -fstack-clash-protection -Werror=switch -Werror=return-type
+532:[ 45%] Building C object external/miniupnp/miniupnpc/CMakeFiles/libminiupnpc-static.dir/upnperrors.c.o
+589:[ 61%] Building CXX object src/net/CMakeFiles/obj_net.dir/error.cpp.o
+643:[ 77%] Building CXX object src/common/CMakeFiles/obj_common.dir/error.cpp.o
+[ 30%] Built target lmdb
+[ 30%] Linking CXX static library libqrcodegen.a
+[ 30%] Built target genversion
+[ 30%] Built target obj_epee_readline
+[ 34%] Built target generate_translations_header
+[ 36%] Built target obj_ringct_basic
+[ 38%] Built target obj_device
+[ 38%] Built target obj_cryptonote_format_utils_basic
+[ 40%] Built target obj_blocks
+[ 53%] Built target obj_epee
+[ 53%] Built target qrcodegen
+[ 55%] Built target obj_ringct
+[ 57%] Built target obj_checkpoints
+[ 59%] Built target obj_hardforks
+[ 59%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig.cpp.o
+[ 61%] Built target obj_blockchain_db
+[ 61%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_account.cpp.o
+[ 65%] Built target obj_cryptonote_basic
+[ 67%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_account_kex_impl.cpp.o
+[ 67%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_clsag_context.cpp.o
+[ 69%] Built target obj_cryptonote_core
+[ 69%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_kex_msg.cpp.o
+[ 69%] Building CXX object src/mnemonics/CMakeFiles/obj_mnemonics.dir/electrum-words.cpp.o
+[ 69%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_tx_builder_ringct.cpp.o
+[ 69%] Built target obj_mnemonics
+[ 69%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet2.cpp.o
+[ 75%] Built target obj_net
+[ 75%] Built target obj_multisig
+[ 77%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet_args.cpp.o
+[ 77%] Built target obj_rpc_base
+[ 77%] Built target epee
+[ 77%] Built target epee_readline
+[ 77%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/ringdb.cpp.o
+[ 77%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/node_rpc_proxy.cpp.o
+[ 77%] Built target obj_version
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp: In member function ‘void tools::wallet2::expand_subaddresses(const cryptonote::subaddress_index&)’:
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp:1619:6: warning: ‘if constexpr’ only available with ‘-std=c++17’ or ‘-std=gnu++17’ [-Wc++17-extensions]
+ 1619 |   if constexpr (sizeof(std::size_t) <= sizeof(std::uint32_t))
+      |      ^~~~~~~~~
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp: In member function ‘void tools::wallet2::refresh(bool, uint64_t, uint64_t&, bool&, bool, bool, uint64_t)’:
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp:4121:8: warning: unused variable ‘refreshed’ [-Wunused-variable]
+ 4121 |   bool refreshed = false;
+      |        ^~~~~~~~~
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp: In member function ‘std::vector<std::pair<long unsigned int, long unsigned int> > tools::wallet2::estimate_backlog(const std::vector<std::pair<double, double> >&)’:
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp:15856:20: warning: structured bindings only available with ‘-std=c++17’ or ‘-std=gnu++17’ [-Wc++17-extensions]
+15856 |   for (const auto& [our_fee_byte_min, our_fee_byte_max] : fee_levels)
+      |                    ^
+In file included from /home/runner/work/qomero/qomero/src/wallet/wallet2.cpp:53:
+In copy constructor ‘tools::wallet2::payment_details::payment_details(const tools::wallet2::payment_details&)’,
+    inlined from ‘tools::wallet2::address_tx::address_tx(const tools::wallet2::address_tx&)’ at /home/runner/work/qomero/qomero/src/wallet/wallet2.h:472:12,
+    inlined from ‘constexpr std::pair<_T1, _T2>::pair(_U1&&, _U2&&) [with _U1 = crypto::hash&; _U2 = tools::wallet2::address_tx&; typename std::enable_if<(std::_PCC<true, _T1, _T2>::_MoveConstructiblePair<_U1, _U2>() && std::_PCC<true, _T1, _T2>::_ImplicitlyMoveConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = const crypto::hash; _T2 = tools::wallet2::address_tx]’ at /usr/include/c++/13/bits/stl_pair.h:688:35,
+    inlined from ‘void std::__new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = std::pair<const crypto::hash, tools::wallet2::address_tx>; _Args = {crypto::hash&, tools::wallet2::address_tx&}; _Tp = std::__detail::_Hash_node<std::pair<const crypto::hash, tools::wallet2::address_tx>, true>]’ at /usr/include/c++/13/bits/new_allocator.h:191:4,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = std::pair<const crypto::hash, tools::wallet2::address_tx>; _Args = {crypto::hash&, tools::wallet2::address_tx&}; _Tp = std::__detail::_Hash_node<std::pair<const crypto::hash, tools::wallet2::address_tx>, true>]’ at /usr/include/c++/13/bits/alloc_traits.h:538:17,
+    inlined from ‘std::__detail::_Hashtable_alloc<_NodeAlloc>::__node_type* std::__detail::_Hashtable_alloc<_NodeAlloc>::_M_allocate_node(_Args&& ...) [with _Args = {crypto::hash&, tools::wallet2::address_tx&}; _NodeAlloc = std::allocator<std::__detail::_Hash_node<std::pair<const crypto::hash, tools::wallet2::address_tx>, true> >]’ at /usr/include/c++/13/bits/hashtable_policy.h:1995:36,
+    inlined from ‘std::_Hashtable<_Key, _Value, _Alloc, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _RehashPolicy, _Traits>::_Scoped_node::_Scoped_node(std::_Hashtable<_Key, _Value, _Alloc, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _RehashPolicy, _Traits>::__hashtable_alloc*, _Args&& ...) [with _Args = {crypto::hash&, tools::wallet2::address_tx&}; _Key = crypto::hash; _Value = std::pair<const crypto::hash, tools::wallet2::address_tx>; _Alloc = std::allocator<std::pair<const crypto::hash, tools::wallet2::address_tx> >; _ExtractKey = std::__detail::_Select1st; _Equal = std::equal_to<crypto::hash>; _Hash = std::hash<crypto::hash>; _RangeHash = std::__detail::_Mod_range_hashing; _Unused = std::__detail::_Default_ranged_hash; _RehashPolicy = std::__detail::_Prime_rehash_policy; _Traits = std::__detail::_Hashtable_traits<true, false, true>]’ at /usr/include/c++/13/bits/hashtable.h:307:35,
+    inlined from ‘std::pair<typename std::__detail::_Insert<_Key, _Value, _Alloc, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _RehashPolicy, _Traits>::iterator, bool> std::_Hashtable<_Key, _Value, _Alloc, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _RehashPolicy, _Traits>::_M_emplace(std::true_type, _Args&& ...) [with _Args = {crypto::hash&, tools::wallet2::address_tx&}; _Key = crypto::hash; _Value = std::pair<const crypto::hash, tools::wallet2::address_tx>; _Alloc = std::allocator<std::pair<const crypto::hash, tools::wallet2::address_tx> >; _ExtractKey = std::__detail::_Select1st; _Equal = std::equal_to<crypto::hash>; _Hash = std::hash<crypto::hash>; _RangeHash = std::__detail::_Mod_range_hashing; _Unused = std::__detail::_Default_ranged_hash; _RehashPolicy = std::__detail::_Prime_rehash_policy; _Traits = std::__detail::_Hashtable_traits<true, false, true>]’ at /usr/include/c++/13/bits/hashtable.h:2087:15,
+    inlined from ‘std::_Hashtable<_Key, _Value, _Alloc, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _RehashPolicy, _Traits>::__ireturn_type std::_Hashtable<_Key, _Value, _Alloc, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _RehashPolicy, _Traits>::emplace(_Args&& ...) [with _Args = {crypto::hash&, tools::wallet2::address_tx&}; _Key = crypto::hash; _Value = std::pair<const crypto::hash, tools::wallet2::address_tx>; _Alloc = std::allocator<std::pair<const crypto::hash, tools::wallet2::address_tx> >; _ExtractKey = std::__detail::_Select1st; _Equal = std::equal_to<crypto::hash>; _Hash = std::hash<crypto::hash>; _RangeHash = std::__detail::_Mod_range_hashing; _Unused = std::__detail::_Default_ranged_hash; _RehashPolicy = std::__detail::_Prime_rehash_policy; _Traits = std::__detail::_Hashtable_traits<true, false, true>]’ at /usr/include/c++/13/bits/hashtable.h:961:21,
+    inlined from ‘std::pair<typename std::_Hashtable<_Key, std::pair<const _Key, _Tp>, _Alloc, std::__detail::_Select1st, _Pred, _Hash, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<std::__not_<std::__and_<std::__is_fast_hash<_Hash>, std::__is_nothrow_invocable<const _Hash&, const _Key&> > >::value, false, true> >::iterator, bool> std::unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>::emplace(_Args&& ...) [with _Args = {crypto::hash&, tools::wallet2::address_tx&}; _Key = crypto::hash; _Tp = tools::wallet2::address_tx; _Hash = std::hash<crypto::hash>; _Pred = std::equal_to<crypto::hash>; _Alloc = std::allocator<std::pair<const crypto::hash, tools::wallet2::address_tx> >]’ at /usr/include/c++/13/bits/unordered_map.h:396:23,
+    inlined from ‘void tools::wallet2::light_wallet_get_address_txs()’ at /home/runner/work/qomero/qomero/src/wallet/wallet2.cpp:10829:39:
+/home/runner/work/qomero/qomero/src/wallet/wallet2.h:446:12: warning: ‘address_tx.tools::wallet2::address_tx::<unnamed>.tools::wallet2::payment_details::m_subaddr_index’ may be used uninitialized [-Wmaybe-uninitialized]
+  446 |     struct payment_details
+      |            ^~~~~~~~~~~~~~~
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp: In member function ‘void tools::wallet2::light_wallet_get_address_txs()’:
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp:10819:16: note: ‘address_tx’ declared here
+10819 |     address_tx address_tx;
+      |                ^~~~~~~~~~
+[ 77%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/message_store.cpp.o
+[ 79%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/message_transporter.cpp.o
+[ 79%] Built target blocks
+[ 79%] Linking CXX static library libmnemonics.a
+[ 79%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet_rpc_payments.cpp.o
+[ 79%] Built target obj_wallet
+[ 79%] Built target cncrypto
+[ 81%] Built target version
+[ 81%] Linking CXX static library libdevice_trezor.a
+[ 81%] Built target cryptonote_format_utils_basic
+[ 91%] Built target obj_common
+[ 91%] Built target hardforks
+[ 91%] Built target common
+[ 91%] Built target ringct_basic
+[ 93%] Built target checkpoints
+[ 93%] Built target rpc_base
+[ 93%] Built target net
+[ 93%] Built target device
+[ 93%] Built target mnemonics
+[ 93%] Built target cryptonote_basic
+[ 95%] Built target ringct
+[ 97%] Built target blockchain_db
+[100%] Built target cryptonote_core
+[100%] Linking CXX static library libmultisig.a
+[100%] Built target device_trezor
+[100%] Built target multisig
+[100%] Linking CXX static library ../../lib/libwallet.a
+[100%] Built target wallet
+[100%] Building CXX object src/simplewallet/CMakeFiles/simplewallet.dir/simplewallet.cpp.o
+[100%] Linking CXX executable ../../bin/monero-wallet-cli
+[100%] Built target simplewallet
+[  1%] Built target easylogging
+[ 15%] Built target randomx
+[ 15%] Built target obj_device_trezor
+[ 17%] Built target lmdb
+[ 27%] Built target obj_cncrypto
+[ 27%] Built target obj_epee_readline
+[ 27%] Built target genversion
+[ 31%] Built target generate_translations_header
+[ 31%] Built target obj_cryptonote_format_utils_basic
+[ 33%] Built target obj_ringct_basic
+[ 45%] Built target obj_epee
+[ 47%] Built target obj_device
+[ 49%] Built target obj_blocks
+[ 50%] Built target obj_ringct
+[ 52%] Built target obj_checkpoints
+[ 54%] Built target obj_hardforks
+[ 58%] Built target obj_cryptonote_basic
+[ 60%] Built target obj_blockchain_db
+[ 62%] Built target obj_cryptonote_core
+[ 62%] Built target obj_mnemonics
+[ 64%] Built target obj_multisig
+[ 70%] Built target obj_net
+[ 70%] Built target obj_rpc_base
+[ 72%] Built target obj_daemonizer
+[ 72%] Built target epee
+[ 72%] Built target epee_readline
+[ 72%] Built target obj_version
+[ 72%] Built target blocks
+[ 72%] Built target mnemonics
+[ 72%] Built target cncrypto
+[ 74%] Built target version
+[ 74%] Built target device_trezor
+[ 74%] Built target cryptonote_format_utils_basic
+[ 74%] Built target hardforks
+[ 84%] Built target obj_common
+[ 84%] Built target common
+[ 84%] Built target ringct_basic
+[ 86%] Built target checkpoints
+[ 86%] Built target net
+[ 90%] Built target obj_wallet
+[ 92%] Built target daemonizer
+[ 92%] Built target rpc_base
+[ 92%] Built target device
+[ 92%] Built target cryptonote_basic
+[ 94%] Built target ringct
+[ 96%] Built target blockchain_db
+[ 98%] Built target cryptonote_core
+[ 98%] Built target multisig
+[ 98%] Built target wallet
+[ 98%] Building CXX object src/wallet/CMakeFiles/wallet_rpc_server.dir/wallet_rpc_server.cpp.o
+[100%] Linking CXX executable ../../bin/monero-wallet-rpc
+[100%] Built target wallet_rpc_server
+build/bin/monerod: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=f25e2e74c39d07f4b606b85deaedbcd7cbb3607e, for GNU/Linux 3.7.0, not stripped
