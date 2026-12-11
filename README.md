@@ -172,6 +172,18 @@ Back up your seed phrase offline. Anyone who has it controls the funds. Use the 
 
 ## Mining
 
+### One command (Linux x86_64 / ARM64)
+
+```
+curl -fsSLo mine.sh https://raw.githubusercontent.com/kitewright-dev/qomero/main/mine.sh
+bash mine.sh --wallet              # first time only: create a wallet, save the 25 seed words
+bash mine.sh <your Qo... address>  # download, verify, sync and mine
+```
+
+`mine.sh` downloads the CI-built binaries (sha256-checked), joins the network through the peers in [`seeds.txt`](seeds.txt), and starts mining. There is no central server: every miner is a full node and keeps a copy of the chain. If no peer is reachable it mines solo and joins the network as soon as one appears. If your node is reachable from the internet (TCP 31560 open), add it to `seeds.txt` by pull request so others can find the network.
+
+### Manually
+
 Mining is built into the daemon:
 
 ```

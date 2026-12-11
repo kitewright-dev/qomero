@@ -9,7 +9,7 @@ defaults:
     shell: bash
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04  # same Ubuntu/Boost 1.83 as the arm64 build, so mine.sh installs one dependency set
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
@@ -35,17 +35,27 @@ jobs:
           ls -la build/bin
       - name: Smoke test (real mining on testnet, genesis/hardfork/difficulty/address checks)
         run: python3 ci/smoke_test.py build/bin 2>&1 | tee /tmp/smoke.log
-      - name: Package binaries
+      - name: Package binaries (same layout as the arm64 release, qomero/<binaries>)
         run: |
-          mkdir -p dist && cd dist
-          cp ../build/bin/monerod qomerod
-          cp ../build/bin/monero-wallet-cli qomero-wallet-cli
-          cp ../build/bin/monero-wallet-rpc qomero-wallet-rpc
-          tar czf qomero-linux-x86_64.tar.gz qomerod qomero-wallet-cli qomero-wallet-rpc
+          mkdir -p dist/qomero && cd dist/qomero
+          cp ../../build/bin/monerod qomerod
+          cp ../../build/bin/monero-wallet-cli qomero-wallet-cli
+          cp ../../build/bin/monero-wallet-rpc qomero-wallet-rpc
+          cd .. && tar czf qomero-linux-x86_64.tar.gz qomero
+          sha256sum qomero-linux-x86_64.tar.gz | tee qomero-linux-x86_64.tar.gz.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: qomero-linux-x86_64
-          path: dist/qomero-linux-x86_64.tar.gz
+          path: dist/qomero-linux-x86_64.tar.gz*
+      - name: Publish rolling pre-release linux-x86_64-latest (used by mine.sh)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete linux-x86_64-latest --cleanup-tag -y || true
+          gh release create linux-x86_64-latest dist/qomero-linux-x86_64.tar.gz dist/qomero-linux-x86_64.tar.gz.sha256 \
+            --prerelease --target ${{ github.sha }} --title "Qomero linux x86_64 build (${GITHUB_SHA::7})" \
+            --notes "Built and smoke-tested by CI at ${{ github.sha }}. Mine with: bash mine.sh <Qo... address>"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

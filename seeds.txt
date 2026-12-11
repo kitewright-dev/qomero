@@ -1,0 +1,3 @@
+# Qomero public peers, one per line: host:31560
+# mine.sh reads this list. If your node is reachable from the internet
+# (public IP or an open/forwarded TCP port 31560), add it here by pull request.
