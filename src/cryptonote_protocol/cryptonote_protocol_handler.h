@@ -36,6 +36,7 @@
 
 #include <boost/program_options/variables_map.hpp>
 #include <string>
+#include <chrono>
 
 #include "byte_slice.h"
 #include "math_helper.h"
@@ -174,6 +175,8 @@ namespace cryptonote
     nodetool::i_p2p_endpoint<connection_context>* m_p2p;
     std::atomic<uint32_t> m_syncronized_connections_count;
     std::atomic<bool> m_synchronized;
+    uint32_t m_solo_start_seconds = 0;           // Qomero --solo-start
+    std::chrono::steady_clock::time_point m_last_peer_seen = std::chrono::steady_clock::now();
     std::atomic<bool> m_stopping;
     std::atomic<bool> m_no_sync;
     std::atomic<bool> m_ask_for_txpool_complement;

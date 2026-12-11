@@ -68,20 +68,20 @@ start_mining() {  # retries until the node counts as synchronized (BUSY while sy
 
 while true; do
   PEERS=$(reachable_peers)
-  ARGS=(--non-interactive --data-dir "$HOME_DIR/data" --p2p-bind-port $P2P_PORT --log-level 0)
-  if [ -n "$PEERS" ]; then
-    for p in $PEERS; do ARGS+=(--add-peer "$p"); done
-    echo "joining the network via: $(echo $PEERS)"; MODE=online
-  else
-    echo "no reachable peers right now — mining solo; will join the network when one appears"
-    ARGS+=(--offline); MODE=offline
-  fi
+  # --solo-start: with nobody else online the node still counts as synchronized after 2 min, so the
+  # first miners can start the chain; it keeps accepting peers and syncs to any heavier chain it meets.
+  ARGS=(--non-interactive --data-dir "$HOME_DIR/data" --p2p-bind-port $P2P_PORT --log-level 0 --solo-start 120)
+  for p in $PEERS; do ARGS+=(--add-peer "$p"); done
+  if [ -n "$PEERS" ]; then echo "joining the network via: $(echo $PEERS)"; else echo "no reachable peers yet - starting solo, will join as soon as one appears"; fi
   "$BIN/qomerod" "${ARGS[@]}" & DPID=$!
   trap 'kill $DPID 2>/dev/null; exit 0' INT TERM
   start_mining $DPID &
-  if [ $MODE = offline ]; then
-    while kill -0 $DPID 2>/dev/null; do sleep 600; [ -n "$(reachable_peers)" ] && { echo "peer found, going online"; kill $DPID; break; }; done
-  fi
+  # while we have no connections, re-read seeds.txt every 10 min and restart to join the network if a peer showed up
+  while kill -0 $DPID 2>/dev/null; do
+    sleep 600
+    conns=$(curl -s "$RPC/get_info" | grep -oE '"(incoming|outgoing)_connections_count": *[0-9]+' | grep -oE '[0-9]+$' | awk '{s+=$1; n++} END{ if (n) print s; else print 1 }')
+    if [ "${conns:-1}" = 0 ] && [ -n "$(reachable_peers)" ]; then echo "peer found, joining the network"; kill $DPID; break; fi
+  done
   wait $DPID || true
   sleep 5
 done

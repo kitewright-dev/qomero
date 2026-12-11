@@ -195,6 +195,8 @@ namespace cryptonote
   template<class t_core>
   bool t_cryptonote_protocol_handler<t_core>::init(const boost::program_options::variables_map& vm)
   {
+    m_solo_start_seconds = vm.count("solo-start") ? vm["solo-start"].template as<uint32_t>() : 0;
+    m_last_peer_seen = std::chrono::steady_clock::now();
     m_sync_timer.pause();
     m_sync_timer.reset();
     m_add_timer.pause();
@@ -1680,6 +1682,20 @@ skip:
     m_idle_peer_kicker.do_call(boost::bind(&t_cryptonote_protocol_handler<t_core>::kick_idle_peers, this));
     m_standby_checker.do_call(boost::bind(&t_cryptonote_protocol_handler<t_core>::check_standby_peers, this));
     m_sync_search_checker.do_call(boost::bind(&t_cryptonote_protocol_handler<t_core>::update_sync_search, this));
+    // Qomero: lets the very first miners start a chain when nobody else is online yet (without this a node
+    // with zero peers never counts as synchronized and refuses to mine). Opt-in via --solo-start=<seconds>.
+    if (m_solo_start_seconds && !m_synchronized)
+    {
+      const auto now = std::chrono::steady_clock::now();
+      if (m_p2p->get_public_connections_count() > 0)
+        m_last_peer_seen = now;
+      else if (now - m_last_peer_seen >= std::chrono::seconds(m_solo_start_seconds))
+      {
+        bool expected = false;
+        if (m_synchronized.compare_exchange_strong(expected, true))
+          MGINFO_YELLOW("No peers for " << m_solo_start_seconds << "s: starting solo. The node still accepts peers and will sync to any heavier chain.");
+      }
+    }
     return m_core.on_idle();
   }
   //------------------------------------------------------------------------------------------------------------------------

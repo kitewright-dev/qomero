@@ -110,6 +110,12 @@ namespace cryptonote
       return val;
     }
   };
+  const command_line::arg_descriptor<uint32_t> arg_solo_start = {
+    "solo-start"
+  , "Qomero: if no peer has been connected for this many seconds, treat the node as synchronized so it can mine "
+    "(it keeps accepting peers and still syncs to any heavier chain it meets). 0 disables."
+  , 0
+  };
   const command_line::arg_descriptor<bool> arg_offline = {
     "offline"
   , "Do not listen for peers, nor connect to any"
@@ -330,6 +336,7 @@ namespace cryptonote
     command_line::add_arg(desc, arg_fluffy_blocks);
     command_line::add_arg(desc, arg_test_dbg_lock_sleep);
     command_line::add_arg(desc, arg_offline);
+    command_line::add_arg(desc, arg_solo_start);
     command_line::add_arg(desc, arg_disable_dns_checkpoints);
     command_line::add_arg(desc, arg_block_download_max_size);
     command_line::add_arg(desc, arg_sync_pruned_blocks);
