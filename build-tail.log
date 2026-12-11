@@ -1,0 +1,195 @@
+run 48880347788 commit cacf74a1ab4f44a762b1a78d3a84f1a96e0fa541
+== build.log (errors + last 150 lines)
+45:-- Looking for -Wl,-undefined,error linker flag
+46:-- Looking for -Wl,-undefined,error linker flag - found
+81:-- Performing Test _Werror__pthread_c
+82:-- Performing Test _Werror__pthread_c - Success
+83:-- Performing Test _Werror__pthread_cxx
+84:-- Performing Test _Werror__pthread_cxx - Success
+158:-- Performing Test _Werror__Wformat_c
+159:-- Performing Test _Werror__Wformat_c - Success
+160:-- Performing Test _Werror__Wformat_cxx
+161:-- Performing Test _Werror__Wformat_cxx - Success
+162:-- Performing Test _Werror__Wformat_security_c
+163:-- Performing Test _Werror__Wformat_security_c - Success
+164:-- Performing Test _Werror__Wformat_security_cxx
+165:-- Performing Test _Werror__Wformat_security_cxx - Success
+166:-- Performing Test _Werror__fstack_protector_c
+167:-- Performing Test _Werror__fstack_protector_c - Success
+168:-- Performing Test _Werror__fstack_protector_cxx
+169:-- Performing Test _Werror__fstack_protector_cxx - Success
+170:-- Performing Test _Werror__fstack_protector_strong_c
+171:-- Performing Test _Werror__fstack_protector_strong_c - Success
+172:-- Performing Test _Werror__fstack_protector_strong_cxx
+173:-- Performing Test _Werror__fstack_protector_strong_cxx - Success
+174:-- Performing Test _Werror__fcf_protection=full_c
+175:-- Performing Test _Werror__fcf_protection=full_c - Success
+176:-- Performing Test _Werror__fcf_protection=full_cxx
+177:-- Performing Test _Werror__fcf_protection=full_cxx - Success
+178:-- Performing Test _Werror__fstack_clash_protection_c
+179:-- Performing Test _Werror__fstack_clash_protection_c - Success
+180:-- Performing Test _Werror__fstack_clash_protection_cxx
+181:-- Performing Test _Werror__fstack_clash_protection_cxx - Success
+192:-- Performing Test _Werror__Werror=switch_c
+193:-- Performing Test _Werror__Werror=switch_c - Success
+194:-- Performing Test _Werror__Werror=switch_cxx
+195:-- Performing Test _Werror__Werror=switch_cxx - Success
+196:-- Performing Test _Werror__Werror=return_type_c
+197:-- Performing Test _Werror__Werror=return_type_c - Success
+198:-- Performing Test _Werror__Werror=return_type_cxx
+199:-- Performing Test _Werror__Werror=return_type_cxx - Success
+200:-- Using C security hardening flags:  -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wformat -Wformat-security -fstack-protector -fstack-protector-strong -fcf-protection=full -fstack-clash-protection -Werror=switch -Werror=return-type
+201:-- Using C++ security hardening flags:  -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wformat -Wformat-security -fstack-protector -fstack-protector-strong -fcf-protection=full -fstack-clash-protection -Werror=switch -Werror=return-type
+603:[ 50%] Building C object external/miniupnp/miniupnpc/CMakeFiles/libminiupnpc-static.dir/upnperrors.c.o
+654:[ 66%] Building CXX object src/net/CMakeFiles/obj_net.dir/error.cpp.o
+705:[ 81%] Building CXX object src/common/CMakeFiles/obj_common.dir/error.cpp.o
+[ 96%] Linking CXX static library libdaemon_rpc_server.a
+[ 96%] Built target daemon_rpc_server
+[ 96%] Building CXX object src/daemon/CMakeFiles/daemon.dir/command_parser_executor.cpp.o
+[ 98%] Building CXX object src/daemon/CMakeFiles/daemon.dir/command_server.cpp.o
+[ 98%] Building CXX object src/daemon/CMakeFiles/daemon.dir/executor.cpp.o
+[ 98%] Building CXX object src/daemon/CMakeFiles/daemon.dir/daemon.cpp.o
+[ 98%] Building CXX object src/daemon/CMakeFiles/daemon.dir/main.cpp.o
+[100%] Building CXX object src/daemon/CMakeFiles/daemon.dir/rpc_command_executor.cpp.o
+[100%] Linking CXX executable ../../bin/monerod
+[100%] Built target daemon
+[  0%] Building CXX object src/device_trezor/CMakeFiles/obj_device_trezor.dir/device_trezor.cpp.o
+[  0%] Built target easylogging
+[  0%] Built target obj_device_trezor
+[ 10%] Built target randomx
+[ 12%] Built target lmdb
+[ 21%] Built target obj_cncrypto
+[ 22%] Building CXX object external/qrcodegen/CMakeFiles/qrcodegen.dir/QrCode.cpp.o
+[ 22%] Built target genversion
+[ 22%] Linking CXX static library libqrcodegen.a
+[ 26%] Built target generate_translations_header
+[ 26%] Built target obj_epee_readline
+[ 40%] Built target monero-crypto-amd64-64-24k
+[ 42%] Built target obj_ringct_basic
+[ 43%] Built target obj_device
+[ 43%] Built target obj_cryptonote_format_utils_basic
+[ 45%] Built target obj_blocks
+[ 56%] Built target obj_epee
+[ 57%] Built target obj_ringct
+[ 57%] Built target qrcodegen
+[ 59%] Built target obj_checkpoints
+[ 61%] Built target obj_hardforks
+[ 61%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig.cpp.o
+[ 63%] Built target obj_blockchain_db
+[ 63%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_account.cpp.o
+[ 66%] Built target obj_cryptonote_basic
+[ 68%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_account_kex_impl.cpp.o
+[ 68%] Building CXX object src/mnemonics/CMakeFiles/obj_mnemonics.dir/electrum-words.cpp.o
+[ 70%] Built target obj_cryptonote_core
+[ 70%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_clsag_context.cpp.o
+[ 70%] Built target obj_mnemonics
+[ 70%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_kex_msg.cpp.o
+[ 70%] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_tx_builder_ringct.cpp.o
+[ 70%] Built target obj_multisig
+[ 70%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet2.cpp.o
+[ 75%] Built target obj_net
+[ 77%] Built target epee
+[ 78%] Built target obj_rpc_base
+[ 78%] Built target epee_readline
+[ 78%] Built target obj_version
+[ 78%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet_args.cpp.o
+[ 78%] Built target blocks
+[ 78%] Linking CXX static library libmnemonics.a
+[ 80%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/ringdb.cpp.o
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp: In member function ‘void tools::wallet2::expand_subaddresses(const cryptonote::subaddress_index&)’:
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp:1619:6: warning: ‘if constexpr’ only available with ‘-std=c++17’ or ‘-std=gnu++17’ [-Wc++17-extensions]
+ 1619 |   if constexpr (sizeof(std::size_t) <= sizeof(std::uint32_t))
+      |      ^~~~~~~~~
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp: In member function ‘void tools::wallet2::refresh(bool, uint64_t, uint64_t&, bool&, bool, bool, uint64_t)’:
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp:4121:8: warning: unused variable ‘refreshed’ [-Wunused-variable]
+ 4121 |   bool refreshed = false;
+      |        ^~~~~~~~~
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp: In member function ‘std::vector<std::pair<long unsigned int, long unsigned int> > tools::wallet2::estimate_backlog(const std::vector<std::pair<double, double> >&)’:
+/home/runner/work/qomero/qomero/src/wallet/wallet2.cpp:15856:20: warning: structured bindings only available with ‘-std=c++17’ or ‘-std=gnu++17’ [-Wc++17-extensions]
+15856 |   for (const auto& [our_fee_byte_min, our_fee_byte_max] : fee_levels)
+      |                    ^
+[ 80%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/node_rpc_proxy.cpp.o
+[ 80%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/message_store.cpp.o
+[ 80%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/message_transporter.cpp.o
+[ 82%] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet_rpc_payments.cpp.o
+[ 91%] Built target obj_common
+[ 91%] Built target cncrypto
+[ 91%] Built target version
+[ 91%] Built target common
+[ 91%] Built target obj_wallet
+[ 91%] Built target wallet-crypto
+[ 91%] Built target cryptonote_format_utils_basic
+[ 92%] Built target checkpoints
+[ 92%] Built target hardforks
+[ 92%] Built target net
+[ 92%] Built target rpc_base
+[ 92%] Linking CXX static library libdevice_trezor.a
+[ 94%] Built target ringct_basic
+[ 94%] Built target mnemonics
+[ 94%] Built target device
+[ 94%] Built target cryptonote_basic
+[ 94%] Built target ringct
+[ 96%] Built target blockchain_db
+[ 98%] Built target cryptonote_core
+[ 98%] Linking CXX static library libmultisig.a
+[ 98%] Built target device_trezor
+[ 98%] Built target multisig
+[100%] Linking CXX static library ../../lib/libwallet.a
+[100%] Built target wallet
+[100%] Building CXX object src/simplewallet/CMakeFiles/simplewallet.dir/simplewallet.cpp.o
+[100%] Linking CXX executable ../../bin/monero-wallet-cli
+[100%] Built target simplewallet
+[  0%] Built target easylogging
+[ 10%] Built target randomx
+[ 10%] Built target obj_device_trezor
+[ 11%] Built target lmdb
+[ 20%] Built target obj_cncrypto
+[ 20%] Built target genversion
+[ 23%] Built target generate_translations_header
+[ 23%] Built target obj_epee_readline
+[ 37%] Built target monero-crypto-amd64-64-24k
+[ 38%] Built target obj_ringct_basic
+[ 49%] Built target obj_epee
+[ 50%] Built target obj_device
+[ 50%] Built target obj_cryptonote_format_utils_basic
+[ 52%] Built target obj_blocks
+[ 54%] Built target obj_ringct
+[ 55%] Built target obj_checkpoints
+[ 57%] Built target obj_hardforks
+[ 61%] Built target obj_cryptonote_basic
+[ 62%] Built target obj_cryptonote_core
+[ 64%] Built target obj_blockchain_db
+[ 64%] Built target obj_mnemonics
+[ 66%] Built target obj_rpc_base
+[ 71%] Built target obj_net
+[ 72%] Built target obj_multisig
+[ 74%] Built target obj_daemonizer
+[ 76%] Built target epee
+[ 76%] Built target epee_readline
+[ 76%] Built target obj_version
+[ 76%] Built target blocks
+[ 76%] Built target mnemonics
+[ 76%] Built target cncrypto
+[ 76%] Built target version
+[ 76%] Built target device_trezor
+[ 76%] Built target wallet-crypto
+[ 76%] Built target cryptonote_format_utils_basic
+[ 76%] Built target hardforks
+[ 84%] Built target obj_common
+[ 84%] Built target common
+[ 86%] Built target ringct_basic
+[ 88%] Built target net
+[ 88%] Built target checkpoints
+[ 89%] Built target rpc_base
+[ 89%] Built target daemonizer
+[ 89%] Built target device
+[ 93%] Built target obj_wallet
+[ 93%] Built target cryptonote_basic
+[ 93%] Built target ringct
+[ 94%] Built target blockchain_db
+[ 96%] Built target cryptonote_core
+[ 96%] Built target multisig
+[ 98%] Built target wallet
+[ 98%] Building CXX object src/wallet/CMakeFiles/wallet_rpc_server.dir/wallet_rpc_server.cpp.o
+[100%] Linking CXX executable ../../bin/monero-wallet-rpc
+[100%] Built target wallet_rpc_server
