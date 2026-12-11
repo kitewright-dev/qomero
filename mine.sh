@@ -41,7 +41,8 @@ install_bin() {
   if ldd "$BIN/qomerod" | grep "not found"; then echo "missing libraries above"; exit 1; fi
 }
 
-[ -x "$BIN/qomerod" ] && [ "${QOMERO_UPDATE:-0}" != 1 ] || install_bin
+# (plain if: inside a && / || list, set -e is silently disabled and install errors would be swallowed)
+if [ ! -x "$BIN/qomerod" ] || [ "${QOMERO_UPDATE:-0}" = 1 ]; then install_bin; fi
 
 if [ "${1:-}" = "--wallet" ]; then
   echo "Creating a wallet. WRITE DOWN THE 25 SEED WORDS — they are the only backup."
